@@ -1,0 +1,6 @@
+{
+  "name": "StudyFlow",
+  "description": "A full-stack Study Tracker featuring focus sessions, custom subject progress boards, interactive statistics, and 3-in-1 rich notes with PDF upload.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
