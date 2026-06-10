@@ -30,7 +30,7 @@ router.get('/', async (req: AuthenticatedRequest, res: Response): Promise<void> 
 
 // POST /api/sessions - Log a new Pomodoro session
 router.post('/', async (req: AuthenticatedRequest, res: Response): Promise<void> => {
-  const { subject, duration, type } = req.body;
+  const { subject, duration, type, notes } = req.body;
 
   if (!subject || !duration || !type) {
     res.status(400).json({ message: 'Subject, duration, and type are required' });
@@ -48,7 +48,8 @@ router.post('/', async (req: AuthenticatedRequest, res: Response): Promise<void>
         subject,
         duration: numericDuration,
         type,
-        userId
+        userId,
+        notes: notes || ''
       });
       const savedSession = await newSession.save();
 
@@ -79,6 +80,7 @@ router.post('/', async (req: AuthenticatedRequest, res: Response): Promise<void>
         duration: numericDuration,
         type,
         userId,
+        notes: notes || '',
         createdAt: new Date().toISOString()
       };
 

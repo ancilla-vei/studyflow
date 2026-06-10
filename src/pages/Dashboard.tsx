@@ -363,7 +363,12 @@ export const Dashboard: React.FC = () => {
                           <p className="text-xs font-semibold text-zinc-200 light:text-zinc-800 line-clamp-1">
                             {subjectTitle}
                           </p>
-                          <span className={`inline-block text-[9px] font-mono font-bold uppercase rounded px-1 mt-0.5 ${
+                          {ses.notes && (
+                            <p className="text-[10px] text-zinc-400 light:text-zinc-500 line-clamp-2 mt-0.5 max-w-sm italic">
+                              "{ses.notes}"
+                            </p>
+                          )}
+                          <span className={`inline-block text-[9px] font-mono font-bold uppercase rounded px-1 mt-1 ${
                             ses.type === 'focus' 
                               ? 'bg-violet-950/40 text-violet-400 border border-violet-500/10' 
                               : 'bg-emerald-950/40 text-emerald-400 border border-emerald-500/10'

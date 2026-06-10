@@ -5,6 +5,7 @@ export interface IStudySession extends Document {
   duration: number; // Duration in seconds
   type: 'focus' | 'break';
   userId: mongoose.Types.ObjectId | string;
+  notes?: string;
   createdAt: Date;
 }
 
@@ -13,6 +14,7 @@ const StudySessionSchema: Schema = new Schema({
   duration: { type: Number, required: true }, // duration of pomodoro session in seconds
   type: { type: String, enum: ['focus', 'break'], required: true },
   userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  notes: { type: String, default: '' },
   createdAt: { type: Date, default: Date.now }
 });
 
